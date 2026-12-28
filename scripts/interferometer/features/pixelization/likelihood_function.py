@@ -808,12 +808,12 @@ These two terms therefore counteract the `chi_squared` and `regularization_term`
 `regularization_coefficient`).
 
 One detail matters when we compute $\mathrm{det} (H)$. The `Constant` scheme penalizes only the differences between
-neighboring pixels, so a uniform reconstruction, in which every pixel has the same value, is not penalized however bright it
-is. One eigenvalue of $H$ is therefore zero, and so is its determinant. (Below it is 1e-8 instead of zero, because the
-function we used to compute $H$ adds this small number to its diagonal.) $H$ is a prior on the reconstruction, and in this one
-direction the prior is flat, so there is nothing to normalize. We therefore use the pseudo-determinant: the product of
-all the other eigenvalues. The matrix $F + H$ has no such eigenvalue, because the data constrain the overall level of
-the reconstruction, so its ordinary determinant is used.
+neighboring pixels, so a uniform reconstruction, in which every pixel has the same value, is not penalized however
+bright it is. One eigenvalue of $H$ is therefore zero, and so is its determinant. (Below it is 1e-8 instead of zero,
+because the function we used to compute $H$ adds this small number to its diagonal.) $H$ is a prior on the
+reconstruction, and in this one direction the prior is flat, so there is nothing to normalize. We therefore use the
+pseudo-determinant: the product of all the other eigenvalues. The matrix $F + H$ has no such eigenvalue, because the
+data constrain the overall level of the reconstruction, so its ordinary determinant is used.
 
 In **HowToGalaxy** -> `chapter 3` -> `tutorial_2_bayesian_regularization`, we explain how the log evidence
 balances fit quality and reconstruction complexity when choosing the regularization strength and pixelization resolution.
@@ -867,12 +867,13 @@ This process to perform a likelihood function evaluation performed via the `FitI
 
 Two settings make the fit do exactly what the calculation above does, so that the two log evidences agree:
 
- - `use_positive_only_solver=False`: we solved for the reconstruction with `np.linalg.solve`, which allows pixels to have
-   negative values. Galaxy modeling uses the positive-only solver by default, which gives a different reconstruction and
-   log evidence.
+ - `use_positive_only_solver=False`: we solved for the reconstruction with `np.linalg.solve`, which allows pixels to
+   have negative values. Galaxy modeling uses the positive-only solver by default, which gives a different
+   reconstruction and log evidence.
  - `use_border_relocator=False`: we used the image-pixel coordinates as they are. Border relocation moves the
-   coordinates outside the border of the masked grid onto that border, which changes the mapping matrix. It is off by default in
-   this workspace (see `config/general.yaml`), and we set it here so that the example does not depend on the config.
+   coordinates outside the border of the masked grid onto that border, which changes the mapping matrix. It is off by
+   default in this workspace (see `config/general.yaml`), and we set it here so that the example does not depend on
+   the config.
 """
 galaxies = ag.Galaxies(galaxies=[galaxy])
 
