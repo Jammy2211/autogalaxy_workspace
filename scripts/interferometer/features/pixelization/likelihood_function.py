@@ -807,11 +807,21 @@ These two terms therefore counteract the `chi_squared` and `regularization_term`
 `log_likelihood` to solutions which fit the data with a more smoothed and less complex reconstruction (e.g. one with a higher 
 `regularization_coefficient`).
 
+One detail matters when we compute $\mathrm{det} (H)$. The `Constant` scheme penalizes only the differences between
+neighboring pixels, so a uniform reconstruction, in which every pixel has the same value, is not penalized however
+bright it is. One eigenvalue of $H$ is therefore zero, and so is its determinant. (Below it is 1e-8 instead of zero,
+because the function we used to compute $H$ adds this small number to its diagonal.) $H$ is a prior on the
+reconstruction, and in this one direction the prior is flat, so there is nothing to normalize. We therefore use the
+pseudo-determinant: the product of all the other eigenvalues. The matrix $F + H$ has no such eigenvalue, because the
+data constrain the overall level of the reconstruction, so its ordinary determinant is used.
+
 In **HowToGalaxy** -> `chapter 3` -> `tutorial_2_bayesian_regularization`, we explain how the log evidence
 balances fit quality and reconstruction complexity when choosing the regularization strength and pixelization resolution.
 """
 log_curvature_reg_matrix_term = np.linalg.slogdet(curvature_reg_matrix)[1]
-log_regularization_matrix_term = np.linalg.slogdet(regularization_matrix)[1]
+
+regularization_eigenvalues = np.linalg.eigvalsh(regularization_matrix)  # ascending
+log_regularization_matrix_term = np.sum(np.log(regularization_eigenvalues[1:]))
 
 print(log_curvature_reg_matrix_term)
 print(log_regularization_matrix_term)
@@ -854,16 +864,28 @@ print(log_evidence)
 __Fit__
 
 This process to perform a likelihood function evaluation performed via the `FitInterferometer` object.
+
+Two settings make the fit do exactly what the calculation above does, so that the two log evidences agree:
+
+ - `use_positive_only_solver=False`: we solved for the reconstruction with `np.linalg.solve`, which allows pixels to
+   have negative values. Galaxy modeling uses the positive-only solver by default, which gives a different
+   reconstruction and log evidence.
+ - `use_border_relocator=False`: we used the image-pixel coordinates as they are. Border relocation moves the
+   coordinates outside the border of the masked grid onto that border, which changes the mapping matrix. It is off by
+   default in this workspace (see `config/general.yaml`), and we set it here so that the example does not depend on
+   the config.
 """
 galaxies = ag.Galaxies(galaxies=[galaxy])
 
 fit = ag.FitInterferometer(
     dataset=dataset,
     galaxies=galaxies,
-    settings=ag.Settings(use_border_relocator=True),
+    settings=ag.Settings(use_positive_only_solver=False, use_border_relocator=False),
 )
 fit_log_evidence = fit.log_evidence
 print(fit_log_evidence)
+
+np.testing.assert_allclose(log_evidence, fit_log_evidence, rtol=1e-6)
 
 aplt.subplot_fit_interferometer(fit=fit)
 
