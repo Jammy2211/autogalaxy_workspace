@@ -836,16 +836,27 @@ print(log_evidence)
 __Fit__
 
 This process to perform a likelihood function evaluation is what is performed in the `FitImaging` object.
+
+Two settings make the fit do exactly what the calculation above does, so that the two log evidences agree:
+
+ - `use_positive_only_solver=False`: we solved for the reconstruction with `np.linalg.solve`, which allows pixels to have
+   negative values. Galaxy modeling uses the positive-only solver by default, which gives a different reconstruction and
+   log evidence.
+ - `use_border_relocator=False`: we used the image-pixel coordinates as they are. Border relocation moves the
+   coordinates outside the border of the masked grid onto that border, which changes the mapping matrix. It is off by default in
+   this workspace (see `config/general.yaml`), and we set it here so that the example does not depend on the config.
 """
 galaxies = ag.Galaxies(galaxies=[galaxy])
 
 fit = ag.FitImaging(
     dataset=masked_dataset,
     galaxies=galaxies,
-    settings=ag.Settings(use_border_relocator=True),
+    settings=ag.Settings(use_positive_only_solver=False, use_border_relocator=False),
 )
 fit_log_evidence = fit.log_evidence
 print(fit_log_evidence)
+
+np.testing.assert_allclose(log_evidence, fit_log_evidence, rtol=1e-6)
 
 aplt.subplot_fit_imaging(fit=fit)
 
