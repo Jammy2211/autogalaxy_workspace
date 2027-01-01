@@ -150,13 +150,16 @@ These lines tell JAX to use the CPU backend (not attempt to use a GPU that was n
     export JAX_PLATFORM_NAME=cpu
     export JAX_PLATFORMS=cpu
 
-These lines prevent NumPy linear algebra libraries from spawning more threads than the allocated CPUs,
-which would cause slowdowns when many array jobs share the same node:
+These lines give each linear algebra library one thread. Nautilus can run one process per allocated CPU, and
+each library would otherwise start its own threads in every one of them, which can make a fit tens of times
+slower. `NPROC` is the number of CPUs JAX uses:
 
-    THREADS=$SLURM_CPUS_PER_TASK
-    export OPENBLAS_NUM_THREADS=$THREADS
-    export MKL_NUM_THREADS=$THREADS
+    export OPENBLAS_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
     ...
+    export NPROC=$SLURM_CPUS_PER_TASK
+
+Do not set the first group to the number of CPUs: PyAutoFit respects the values you set, also in each worker.
 
 The dataset is selected using the array index:
 
