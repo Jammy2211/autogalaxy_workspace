@@ -150,16 +150,17 @@ These lines tell JAX to use the CPU backend (not attempt to use a GPU that was n
     export JAX_PLATFORM_NAME=cpu
     export JAX_PLATFORMS=cpu
 
-These lines give each linear algebra library one thread. Nautilus can run one process per allocated CPU, and
-each library would otherwise start its own threads in every one of them, which can make a fit tens of times
-slower. `NPROC` is the number of CPUs JAX uses:
+These lines use one thread in each process. A fit which does not use JAX runs one process per allocated CPU, and
+with one thread per CPU in each of them it can be tens of times slower. A JAX fit is one process, and `NPROC` is the
+number of CPUs it uses:
 
+    export NUMBA_NUM_THREADS=1
     export OPENBLAS_NUM_THREADS=1
-    export MKL_NUM_THREADS=1
     ...
     export NPROC=$SLURM_CPUS_PER_TASK
 
-Do not set the first group to the number of CPUs: PyAutoFit respects the values you set, also in each worker.
+Keep `NUMBA_NUM_THREADS`: `setup="auto"` sets the threads of every library to its value, or to the number of CPUs
+without it.
 
 The dataset is selected using the array index:
 
