@@ -373,17 +373,28 @@ export JAX_PLATFORM_NAME=cpu
 export JAX_PLATFORMS=cpu
 ```
 
-The thread-pinning block sets every linear-algebra library to use exactly
-the number of CPUs SLURM allocated, preventing threads from overloading
-the node:
+The thread-pinning block uses one thread in each process. A fit which
+does not use JAX runs one process per allocated CPU. With 8 threads in each
+of 8 processes, 64 threads would share 8 CPUs, which can make a fit tens of
+times slower. A JAX fit is one process, and `NPROC` is the number of CPUs it
+uses:
 
 ```
-THREADS=$SLURM_CPUS_PER_TASK
-export OPENBLAS_NUM_THREADS=$THREADS
-export MKL_NUM_THREADS=$THREADS
-export OMP_NUM_THREADS=$THREADS
+export NUMBA_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1
 ...
+export NPROC=$SLURM_CPUS_PER_TASK
 ```
+
+Do not set these to the number of CPUs (except `NPROC`), because the values
+you set are used in every process. Keep `NUMBA_NUM_THREADS`:
+`setup="auto"` sets the threads of every library to its value, or to the
+number of CPUs without it. The block also helps a job under a tight limit on
+processes (`ulimit -u`), because these libraries otherwise start a thread
+for every CPU as soon as Python imports them. If you run a fit without JAX
+in a single process, set `NUMBA_NUM_THREADS` to the number of CPUs instead.
 
 ## Submitting Jobs: GPU
 
