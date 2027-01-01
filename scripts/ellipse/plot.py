@@ -173,7 +173,7 @@ computes the maximum likelihood fit and outputs its figures to the fit's output 
 `image/` (e.g. `output/<path_prefix>/<name>/image/`).
 
 Which figures are output is controlled by the config file `config/visualize/plots.yaml`, under the
-`fit_ellipse` entry (e.g. `data`, `data_no_ellipse`).
+`fit_ellipse` entry (e.g. `data`).
 
 Setting an entry to `true` or `false` in `plots.yaml` therefore switches that figure on or off
 for every model-fit, without changing code.
