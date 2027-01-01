@@ -284,7 +284,7 @@ search = af.DynestyStatic(
     unique_tag=dataset_name,
     sample="rwalk",
     walks=5,
-    n_live=50,
+    nlive=50,
     iterations_per_quick_update=10000,
     live_visual_update=False,  # Set True to open a live matplotlib window (script) or refresh a Jupyter cell (notebook).
 )
@@ -467,7 +467,7 @@ for i in range(len(major_axis_list)):
         unique_tag=dataset_name,
         sample="rwalk",
         walks=5,
-        n_live=50,
+        nlive=50,
         number_of_cores=4,
         iterations_per_quick_update=10000,
         live_visual_update=False,  # Set True to open a live matplotlib window (script) or refresh a Jupyter cell (notebook).
@@ -533,7 +533,7 @@ for i in range(len(major_axis_list)):
         unique_tag=dataset_name,
         sample="rwalk",
         walks=5,
-        n_live=50,
+        nlive=50,
         number_of_cores=4,
         iterations_per_quick_update=10000,
         live_visual_update=False,  # Set True to open a live matplotlib window (script) or refresh a Jupyter cell (notebook).
