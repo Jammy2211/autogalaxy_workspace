@@ -1,12 +1,15 @@
 general:
   backend: default                  # The matploblib backend used for visualization. `default` uses the system default, can specifiy specific backend (e.g. TKAgg, Qt5Agg, WXAgg).
+  dpi: 150                              # Resolution in dots per inch used when saving figures. Lower values give smaller files.
   imshow_origin: upper                  # The `origin` input of `imshow`, determining if pixel values are ascending or descending on the y-axis.
   log10_min_value: 1.0e-4               # If negative values are being plotted on a log10 scale, values below this value are rounded up to it (e.g. to remove negative values).
   log10_max_value: 1.0e99               # If positive values are being plotted on a log10 scale, values above this value are rounded down to it (e.g. to prevent white blobs).
   zoom_around_mask: true                # If True, plots of data structures with a mask automatically zoom in the masked region.
+  critical_curves_method: marching_squares # How critical curves are found: marching_squares or zero_contour.
   output_format: show                   # Default output format: "show" displays the figure interactively via plt.show(), "png"/"pdf"/etc. saves to file.
 inversion:
   reconstruction_vmax_factor: 0.5   # Plots of an Inversion's reconstruction use the reconstructed data's bright value multiplied by this factor.
+  total_mappings_pixels: 8          # Legacy fallback for the maximum number of source clumps drawn by subplot_mappings.
 zoom:
   plane_percent: 0.01               # When the plane-image of a parametric source is plotted, the percentage of its maximum flux that is used to zoom in the plot on its brightest galaxy regions.
   inversion_percent: 0.05           # When the plane-image of an inversion is plotted, the percentage of its maximum flux that is used to zoom in the plot on its brightest galaxy regions.
