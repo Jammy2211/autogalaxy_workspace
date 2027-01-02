@@ -18,6 +18,7 @@ __Contents__
 - **Light Centre (Optional):** Marking the galaxy light centre to fix or constrain model parameters.
 - **Extra Galaxies (Optional):** Marking centres of nearby extra galaxies for inclusion in the model.
 - **Mask Extra Galaxies (Optional):** Creating masks to remove signal from nearby extra galaxies.
+- **Primary Beam (Optional):** Including the primary beam of the antennas in the dataset.
 - **Info (Optional):** Storing auxiliary information like redshifts as a JSON file.
 
 __SLACK__
@@ -221,6 +222,20 @@ may be a better approach.
 - `data_preparation/gui/mask_extra_galaxies.ipynb` use a Graphical User Interface (GUI) to create the extra galaxies mask.
 - `features/extra_galaxies/modeling.py` how to use the extra galaxies mask in a model-fit.
 
+__Primary Beam (Optional)__
+
+Each antenna is less sensitive away from the direction it points. This sensitivity pattern is the primary beam. If it is
+not included, the inferred galaxy is too faint, in particular at high frequencies and for a galaxy which is not at the
+pointing centre.
+
+A 2D image of the primary beam, on the same real-space grid as the mask, can be input to
+`ag.Interferometer(primary_beam=...)`, or loaded from a .fits file with
+`ag.Interferometer.from_fits(primary_beam_path=...)`. Do not include it if the visibilities themselves were already
+corrected for the beam. CASA's `pbcor` option corrects only the image, so the beam is still needed.
+
+**Links / Resources:**
+
+- `features/primary_beam/start_here.py`: simulate and fit a dataset with a primary beam, and export one from CASA.
 
 __Info (Optional)__
 

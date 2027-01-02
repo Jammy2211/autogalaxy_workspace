@@ -377,13 +377,12 @@ search = af.DynestyStatic(
     name=f"fit_start",
     unique_tag=dataset_name,
     sample="rwalk",
-    n_live=50,
+    walks=5,
+    nlive=50,
     iterations_per_quick_update=10000,
     live_visual_update=False,  # Set True to open a live matplotlib window (script) or refresh a Jupyter cell (notebook).
 )
 ```
-
-    2026-10-26 14:11:11,447 - autofit.non_linear.search.runtime - WARNING - DynestyStatic received the unknown keyword argument 'n_live', which is ignored. Check its spelling against the search's constructor.
 
 
 __Analysis__
@@ -669,7 +668,8 @@ for i in range(len(major_axis_list)):
         name=f"fit_{i}",
         unique_tag=dataset_name,
         sample="rwalk",
-        n_live=50,
+        walks=5,
+        nlive=50,
         number_of_cores=4,
         iterations_per_quick_update=10000,
         live_visual_update=False,  # Set True to open a live matplotlib window (script) or refresh a Jupyter cell (notebook).
@@ -684,7 +684,6 @@ for i in range(len(major_axis_list)):
 ```
 
     
-    2026-10-26 14:12:32,579 - autofit.non_linear.search.runtime - WARNING - DynestyStatic received the unknown keyword argument 'n_live', which is ignored. Check its spelling against the search's constructor.
     2026-10-26 14:12:32,581 - autofit.non_linear.search.runtime - INFO - Starting non-linear search with 4 cores.
     2026-10-26 14:12:32,581 - autofit.non_linear.search.runtime - INFO - On-the-fly updates of the maximum likelihood model every 10000 iterations.
     2026-10-26 14:12:32,594 - fit_0 - INFO - The output path of this fit is autogalaxy_workspace/output/ellipse/ellipse/fit_0/b6cf9248f32415ae3b80a1c202209610
@@ -787,7 +786,8 @@ for i in range(len(major_axis_list)):
         name=f"fit_{i}",
         unique_tag=dataset_name,
         sample="rwalk",
-        n_live=50,
+        walks=5,
+        nlive=50,
         number_of_cores=4,
         iterations_per_quick_update=10000,
         live_visual_update=False,  # Set True to open a live matplotlib window (script) or refresh a Jupyter cell (notebook).
@@ -817,7 +817,6 @@ result = search.fit(model=model, analysis=analysis)
 
     2026-10-26 14:16:49,598 - autoarray.dataset.imaging.dataset - INFO - IMAGING - Data masked, contains a total of 7860 image-pixels
     
-    2026-10-26 14:16:49,606 - autofit.non_linear.search.runtime - WARNING - DynestyStatic received the unknown keyword argument 'n_live', which is ignored. Check its spelling against the search's constructor.
     2026-10-26 14:16:49,608 - autofit.non_linear.search.runtime - INFO - Starting non-linear search with 4 cores.
     2026-10-26 14:16:49,609 - autofit.non_linear.search.runtime - INFO - On-the-fly updates of the maximum likelihood model every 10000 iterations.
     2026-10-26 14:16:49,621 - fit_0 - INFO - The output path of this fit is autogalaxy_workspace/output/ellipse_mask/ellipse/fit_0/b6cf9248f32415ae3b80a1c202209610

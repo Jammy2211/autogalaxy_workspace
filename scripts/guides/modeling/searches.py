@@ -173,7 +173,7 @@ search = af.DynestyDynamic(
     unique_tag="example",
     iterations_per_quick_update=2500,
     # search specific settings
-    nlive=50,
+    nlive_init=500,
     sample="rwalk",
     walks=10,
     bound="multi",

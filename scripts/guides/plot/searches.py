@@ -84,7 +84,8 @@ search = af.DynestyStatic(
     path_prefix=Path("plot"),
     name="searches",
     unique_tag=dataset_name,
-    n_live=100,
+    nlive=50,
+    walks=5,
 )
 
 result = search.fit(model=model, analysis=analysis)

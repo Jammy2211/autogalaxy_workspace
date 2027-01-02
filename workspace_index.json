@@ -2116,6 +2116,7 @@
       "Light Centre (Optional)",
       "Extra Galaxies (Optional)",
       "Mask Extra Galaxies (Optional)",
+      "Primary Beam (Optional)",
       "Info (Optional)"
     ],
     "cross_refs": [
@@ -2127,6 +2128,7 @@
       "data_preparation/gui/light_centre.ipynb",
       "data_preparation/gui/mask_extra_galaxies.ipynb",
       "features/extra_galaxies/modeling.py",
+      "features/primary_beam/start_here.py",
       "interferometer/casa_reduction.ipynb",
       "mask_extra_galaxies.py"
     ],
@@ -2650,6 +2652,22 @@
     "path": "scripts/interferometer/features/pixelization/start_here.py",
     "summary": "Reconstruct galaxy light that is difficult to describe with a small set of analytic profiles, such as asymmetric or clumpy emission. A pixelization solves brightness on a mesh, allowing the morphology of the emission to be studied while accounting for the observation's response and noise.",
     "title": "Features: Pixelization"
+  },
+  {
+    "contents": [
+      "Primary Beam",
+      "Simulate",
+      "Fit With And Without The Beam",
+      "Loading From Fits",
+      "Wrap Up"
+    ],
+    "cross_refs": [
+      "interferometer/modeling.py"
+    ],
+    "notebook": "notebooks/interferometer/features/primary_beam/start_here.ipynb",
+    "path": "scripts/interferometer/features/primary_beam/start_here.py",
+    "summary": "Correct an interferometer fit for the primary beam of the antennas, so that the galaxy's flux is not underestimated.",
+    "title": "Feature: Primary Beam (Interferometer)"
   },
   {
     "contents": [
